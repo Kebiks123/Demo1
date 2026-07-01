@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forge Auto Service — Independent Car Garage in Gdańsk</title>
+<meta name="description" content="Forge Auto Service: independent, certified mechanics in Gdańsk since 2014. Fixed-price quotes, OEM parts, and the old part handed back to you every time.">
+<meta name="theme-color" content="#0E1626">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%230E1626'/%3E%3Cpath d='M55 10 L25 55 H45 L40 90 L75 40 H55 Z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0E1626;
+    --navy:#16213A;
+    --slate:#5B6677;
+    --slate-light:#AEB6C2;
+    --light-bg:#F2F4F7;
+    --paper:#FFFFFF;
+    --accent:#FF5A1F;
+    --accent-deep:#E04A14;
+    --ink:#10182B;
+    --ink-soft:#5B6677;
+    --line:#E2E6EC;
+    --font-display:'Oswald', 'Arial Narrow', Arial, sans-serif;
+    --font-body:'Inter', 'Segoe UI', Tahoma, sans-serif;
+    --container:1180px;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-body); font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  svg{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  ul{ margin:0; padding:0; list-style:none; }
+  h1,h2,h3{ font-family:var(--font-display); font-weight:600; margin:0 0 .5em; color:var(--ink); letter-spacing:.01em; }
+  p{ margin:0 0 1em; }
+  .container{ width:100%; max-width:var(--container); margin:0 auto; padding:0 1.5rem; }
+  section{ scroll-margin-top:104px; }
+
+  .skip-link{ position:absolute; left:-999px; background:var(--accent); color:#fff; padding:.75em 1.25em; border-radius:0 0 6px 0; z-index:200; }
+  .skip-link:focus{ left:0; top:0; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+    font-family:var(--font-display); font-weight:600; font-size:.92rem; text-transform:uppercase; letter-spacing:.04em;
+    padding:.95em 1.9em; border-radius:3px; border:2px solid transparent;
+    cursor:pointer; text-decoration:none; transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn-primary{ background:var(--accent); color:var(--navy-deep); }
+  .btn-primary:hover, .btn-primary:focus-visible{ background:#FF7440; transform:translateY(-2px); box-shadow:0 14px 26px -14px rgba(255,90,31,.65); }
+  .btn-outline{ background:transparent; color:#fff; border-color:rgba(255,255,255,.4); }
+  .btn-outline:hover, .btn-outline:focus-visible{ background:#fff; color:var(--navy-deep); border-color:#fff; transform:translateY(-2px); }
+  .btn-dark{ background:var(--navy-deep); color:#fff; }
+  .btn-dark:hover{ background:var(--navy); transform:translateY(-2px); }
+  .btn:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+  .eyebrow{ display:inline-flex; align-items:center; gap:.6em; font-family:var(--font-display); font-weight:600; font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-deep); margin-bottom:.9em; }
+  .eyebrow::before{ content:''; width:24px; height:3px; background:var(--accent); }
+  .section-head{ max-width:640px; margin:0 0 2.75rem; }
+  .section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+  .section-head.center .eyebrow::before{ display:none; }
+  .section-head h2{ font-size:clamp(1.9rem, 1.5rem + 1.6vw, 2.7rem); }
+  .section-head p{ color:var(--ink-soft); font-size:1.05rem; }
+
+  .reveal{ transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-pre{ opacity:0; transform:translateY(26px); }
+
+  /* Top bar */
+  .top-bar{ background:var(--navy-deep); color:var(--slate-light); font-size:.82rem; }
+  .top-bar .container{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-top:.55rem; padding-bottom:.55rem; flex-wrap:wrap; }
+  .top-bar a{ text-decoration:none; color:#fff; font-weight:600; }
+  .top-bar-left{ display:flex; gap:1.4rem; align-items:center; flex-wrap:wrap; }
+  .hide-mobile{ display:none; }
+  .open-badge{ display:inline-flex; align-items:center; gap:.45em; font-weight:600; }
+  .open-badge::before{ content:''; width:8px; height:8px; border-radius:50%; background:var(--slate-light); }
+  .open-badge.is-open{ color:#7CE2A0; }
+  .open-badge.is-open::before{ background:#3FCB75; box-shadow:0 0 0 3px rgba(63,203,117,.25); }
+  .open-badge.is-closed{ color:#FF9D7A; }
+  .open-badge.is-closed::before{ background:var(--accent); }
+
+  /* Header */
+  .site-header{ position:sticky; top:0; z-index:100; background:#fff; border-bottom:1px solid var(--line); transition:box-shadow .3s ease; }
+  .site-header.is-scrolled{ box-shadow:0 12px 30px -22px rgba(14,22,38,.45); }
+  .nav-wrap{ display:flex; align-items:center; justify-content:space-between; padding:.9rem 0; }
+  .logo{ display:inline-flex; align-items:center; gap:.6rem; text-decoration:none; font-family:var(--font-display); font-weight:700; font-size:1.4rem; letter-spacing:.04em; color:var(--navy-deep); text-transform:uppercase; }
+  .logo-mark{ width:34px; height:34px; border-radius:7px; background:var(--navy-deep); display:flex; align-items:center; justify-content:center; }
+  .logo-mark svg{ width:16px; height:16px; color:var(--accent); }
+  .nav-links{ display:none; align-items:center; gap:2rem; }
+  .nav-links a{ text-decoration:none; font-size:.92rem; font-weight:600; color:var(--ink); position:relative; }
+  .nav-links a::after{ content:''; position:absolute; left:0; right:100%; bottom:-4px; height:2px; background:var(--accent); transition:right .3s ease; }
+  .nav-links a:hover::after, .nav-links a:focus-visible::after{ right:0; }
+  .nav-cta{ display:none; }
+  .nav-toggle{ display:flex; flex-direction:column; justify-content:center; gap:5px; width:42px; height:42px; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer; padding:0; }
+  .nav-toggle span{ display:block; width:18px; height:2px; background:var(--navy-deep); margin:0 auto; transition:transform .3s ease, opacity .3s ease; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+  .mobile-menu{ max-height:0; overflow:hidden; background:#fff; border-bottom:1px solid transparent; transition:max-height .35s ease, border-color .35s ease; }
+  .mobile-menu.is-open{ max-height:420px; border-color:var(--line); }
+  .mobile-menu ul{ padding:.5rem 1.5rem 1.8rem; display:flex; flex-direction:column; gap:1.1rem; }
+  .mobile-menu a{ text-decoration:none; font-size:1.05rem; font-weight:600; color:var(--ink); }
+  .mobile-menu .btn{ width:100%; margin-top:.4rem; }
+  body.no-scroll{ overflow:hidden; }
+
+  /* Hero */
+  .hero{
+    position:relative; background:var(--navy-deep); color:#fff; overflow:hidden;
+    padding:3.6rem 0 7rem;
+    clip-path:polygon(0 0, 100% 0, 100% 100%, 0 94%);
+  }
+  .hero::before{ content:''; position:absolute; right:-8%; top:-10%; bottom:-10%; width:55%; background:var(--navy); clip-path:polygon(35% 0, 100% 0, 100% 100%, 0% 100%); }
+  .hero-grid{ position:relative; display:grid; gap:2.6rem; align-items:center; }
+  .hero-eyebrow{ display:inline-flex; align-items:center; gap:.6em; font-family:var(--font-display); font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:1.2rem; }
+  .hero-eyebrow::before{ content:''; width:24px; height:3px; background:var(--accent); }
+  .hero h1{ color:#fff; font-size:clamp(2.2rem, 1.7rem + 2.6vw, 3.6rem); line-height:1.12; text-transform:uppercase; }
+  .hero h1 span{ color:var(--accent); }
+  .hero-sub{ font-size:1.08rem; color:var(--slate-light); max-width:48ch; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.9rem; }
+  .gauge-wrap{ display:flex; justify-content:center; }
+  .gauge{ width:100%; max-width:320px; color:var(--slate); }
+
+  /* Stats */
+  .stats-float{ position:relative; z-index:5; margin-top:-2.6rem; margin-bottom:1rem; }
+  .stats-card{ background:#fff; border-radius:10px; box-shadow:0 28px 50px -28px rgba(14,22,38,.35); display:grid; grid-template-columns:repeat(2,1fr); }
+  .stat{ padding:1.6rem 1rem; text-align:center; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .stat:nth-child(2n){ border-right:none; }
+  .stat-num-row{ display:flex; align-items:baseline; justify-content:center; gap:.15em; }
+  .stat-num{ font-family:var(--font-display); font-weight:700; font-size:1.9rem; color:var(--navy-deep); }
+  .stat-suffix{ font-family:var(--font-display); font-weight:700; font-size:1.9rem; color:var(--accent-deep); }
+  .stat p{ margin:.3rem 0 0; font-size:.8rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; }
+
+  /* Services */
+  .services{ padding:5rem 0 5.5rem; background:var(--light-bg); }
+  .service-grid{ display:grid; grid-template-columns:1fr; gap:1.3rem; }
+  .s-card{ background:#fff; border:1px solid var(--line); border-left:4px solid transparent; border-radius:6px; padding:1.7rem 1.5rem; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .s-card:hover{ transform:translateY(-5px); box-shadow:0 22px 38px -26px rgba(14,22,38,.35); border-left-color:var(--accent); }
+  .s-icon{ width:42px; height:42px; border-radius:8px; background:var(--navy-deep); color:var(--accent); display:flex; align-items:center; justify-content:center; margin-bottom:1rem; }
+  .s-icon svg{ width:20px; height:20px; }
+  .s-card h3{ font-size:1.12rem; margin-bottom:.35rem; text-transform:none; }
+  .s-card p{ color:var(--ink-soft); font-size:.92rem; margin-bottom:1rem; }
+  .s-price{ font-family:var(--font-display); font-weight:700; color:var(--accent-deep); font-size:1.05rem; }
+
+  /* About / why us */
+  .about{ padding:5.5rem 0; }
+  .about-grid{ display:grid; gap:3rem; grid-template-columns:1fr; }
+  .founder-card{ background:var(--navy-deep); color:#fff; border-radius:10px; padding:2rem; }
+  .founder-ring{ width:64px; height:64px; border-radius:10px; background:var(--accent); color:var(--navy-deep); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:1.4rem; margin-bottom:1.1rem; }
+  .founder-card h3{ color:#fff; font-size:1.15rem; margin-bottom:.1rem; text-transform:none; }
+  .founder-card .role{ font-size:.8rem; color:var(--slate-light); text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:1.1rem; }
+  .founder-card p{ color:var(--slate-light); font-size:.92rem; }
+  .checklist{ margin-top:2.2rem; display:grid; gap:1.4rem; }
+  .check-item{ display:flex; gap:1rem; align-items:flex-start; }
+  .check-icon{ flex:none; width:30px; height:30px; border-radius:50%; background:#FFE6DA; color:var(--accent-deep); display:flex; align-items:center; justify-content:center; }
+  .check-icon svg{ width:16px; height:16px; }
+  .check-item h4{ font-size:1rem; margin:0 0 .25rem; font-family:var(--font-body); font-weight:700; }
+  .check-item p{ margin:0; font-size:.92rem; color:var(--ink-soft); }
+
+  /* Reviews */
+  .reviews{ padding:5.5rem 0; background:var(--light-bg); }
+  .review-grid{ display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  .r-card{ background:#fff; border-left:3px solid var(--navy-deep); border-radius:4px; padding:1.9rem 1.7rem; }
+  .r-top{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
+  .stars{ display:flex; gap:.15rem; color:var(--accent); }
+  .stars svg{ width:15px; height:15px; }
+  .car-tag{ display:inline-flex; align-items:center; gap:.4em; background:var(--light-bg); border:1px solid var(--line); color:var(--ink-soft); font-size:.74rem; font-weight:600; text-transform:uppercase; letter-spacing:.03em; padding:.3em .7em; border-radius:30px; }
+  .car-tag svg{ width:13px; height:13px; }
+  .r-card p{ color:var(--ink); font-size:.97rem; }
+  .r-name{ font-weight:700; font-size:.9rem; margin-top:1rem; }
+
+  /* CTA */
+  .cta-banner{ background:var(--navy-deep); color:#fff; padding:4rem 0; text-align:center; }
+  .cta-banner h2{ color:#fff; font-size:clamp(1.7rem, 1.4rem + 1.4vw, 2.4rem); margin-bottom:.5rem; text-transform:uppercase; }
+  .cta-banner p{ color:var(--slate-light); margin-bottom:1.6rem; }
+  .cta-actions{ display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; }
+
+  /* Footer */
+  footer{ background:var(--navy-deep); color:var(--slate-light); padding:4.5rem 0 1.8rem; border-top:4px solid var(--accent); }
+  .footer-grid{ display:grid; gap:2.6rem; grid-template-columns:1fr; margin-bottom:2.6rem; }
+  .footer-about .logo{ color:#fff; }
+  .footer-about p{ color:var(--slate-light); max-width:32ch; margin-top:1rem; font-size:.92rem; }
+  .social-row{ display:flex; gap:.7rem; margin-top:1.3rem; }
+  .social-row a{ width:36px; height:36px; border-radius:6px; border:1px solid rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; text-decoration:none; color:#fff; font-size:.7rem; font-weight:700; transition:background .25s ease, border-color .25s ease; }
+  .social-row a:hover{ background:var(--accent); border-color:var(--accent); color:var(--navy-deep); }
+  footer h4{ font-family:var(--font-display); font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; color:#fff; margin-bottom:1.2rem; }
+  .footer-links li{ margin-bottom:.7rem; }
+  .footer-links a{ text-decoration:none; color:var(--slate-light); font-size:.94rem; }
+  .footer-links a:hover{ color:#fff; }
+  .footer-contact li{ margin-bottom:.8rem; font-size:.94rem; color:var(--slate-light); }
+  .footer-contact a{ text-decoration:none; color:var(--slate-light); }
+  .footer-contact a:hover{ color:#fff; }
+  .hours-table{ width:100%; border-collapse:collapse; font-size:.92rem; }
+  .hours-table td{ padding:.4rem 0; color:var(--slate-light); border-bottom:1px solid rgba(255,255,255,.08); }
+  .hours-table td:last-child{ text-align:right; color:#fff; }
+  .footer-bottom{ border-top:1px solid rgba(255,255,255,.1); padding-top:1.6rem; display:flex; flex-direction:column; gap:.5rem; font-size:.8rem; color:var(--slate); text-align:center; }
+
+  @media (min-width:600px){
+    .top-bar-left .hide-mobile{ display:inline; }
+    .stats-card{ grid-template-columns:repeat(4,1fr); }
+    .stat{ border-bottom:none; }
+    .stat:nth-child(2n){ border-right:1px solid var(--line); }
+    .stat:last-child{ border-right:none; }
+    .service-grid{ grid-template-columns:repeat(2,1fr); }
+    .review-grid{ grid-template-columns:repeat(2,1fr); }
+    .footer-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (min-width:780px){
+    .nav-links{ display:flex; }
+    .nav-cta{ display:inline-flex; }
+    .nav-toggle{ display:none; }
+    .mobile-menu{ display:none; }
+  }
+  @media (min-width:920px){
+    .hero-grid{ grid-template-columns:1.15fr .85fr; }
+    .about-grid{ grid-template-columns:.85fr 1.15fr; align-items:start; }
+  }
+  @media (min-width:1024px){
+    .service-grid{ grid-template-columns:repeat(3,1fr); }
+    .review-grid{ grid-template-columns:repeat(3,1fr); }
+    .footer-grid{ grid-template-columns:2fr 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="icon-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 L14.9 8.6 L22 9.3 L16.5 14 L18.1 21 L12 17.3 L5.9 21 L7.5 14 L2 9.3 L9.1 8.6 Z"/></symbol>
+  <symbol id="icon-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 L5 14 H11 L9 22 L20 10 H13 L13 2 Z"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.2" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="14.6" y1="14.6" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="icon-drop" viewBox="0 0 24 24"><path d="M12 3C12 3 6 11 6 15.5a6 6 0 0 0 12 0C18 11 12 3 12 3Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="2" fill="currentColor"/><line x1="12" y1="5" x2="12" y2="2.5" stroke="currentColor" stroke-width="1.6"/><line x1="19" y1="12" x2="21.5" y2="12" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="19" x2="12" y2="21.5" stroke="currentColor" stroke-width="1.6"/><line x1="5" y1="12" x2="2.5" y2="12" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="icon-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><polyline points="4 4 4 9 9 9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-snow" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="4.5" y1="7.5" x2="19.5" y2="16.5"/><line x1="19.5" y1="7.5" x2="4.5" y2="16.5"/></g></symbol>
+  <symbol id="icon-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" fill="none"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="17.6" y1="6.4" x2="19.2" y2="4.8"/><line x1="17.6" y1="17.6" x2="19.2" y2="19.2"/><line x1="6.4" y1="17.6" x2="4.8" y2="19.2"/><line x1="6.4" y1="6.4" x2="4.8" y2="4.8"/></g></symbol>
+  <symbol id="icon-clipboard" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="17.5" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="9" y="2" width="6" height="3" rx="1" fill="currentColor"/><polyline points="8.5 13 11 15.5 16 9.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-battery" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="17" height="9" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="19.5" y="10" width="2" height="4" fill="currentColor"/><line x1="6.5" y1="9.7" x2="6.5" y2="14.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="4.2" y1="12" x2="8.8" y2="12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="13" y1="12" x2="17" y2="12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="icon-spring" viewBox="0 0 24 24"><path d="M5 3 L9 21 L13 3 L17 21 L19 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><polyline points="4 12 9 17 20 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-car" viewBox="0 0 24 24"><path d="M4 16V11.5L6 7h12l2 4.5V16" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="7.5" cy="16" r="1.6" fill="currentColor"/><circle cx="16.5" cy="16" r="1.6" fill="currentColor"/><line x1="4" y1="13" x2="20" y2="13" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <span class="open-badge" id="open-badge">Checking hours…</span>
+      <span class="hide-mobile">Mon–Fri 7:00–19:00 · Sat 8:00–14:00</span>
+    </div>
+    <a href="tel:+48583201477">+48 58 320 14 77</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#main" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#icon-bolt"/></svg></span>
+      Forge
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#about">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta">Book a Slot</a>
+    <button class="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">Why Us</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="btn btn-primary">Book a Slot</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-eyebrow reveal is-pre">Gdańsk · Independent Garage Since 2014</span>
+        <h1 class="reveal is-pre">We show you the <span>worn part</span> before it goes in the bin.</h1>
+        <p class="hero-sub reveal is-pre">Independent, factory-trained mechanics servicing all makes in Gdańsk. Fixed-price quotes before we touch the car, and a loaner bike for while-you-wait jobs.</p>
+        <div class="hero-actions reveal is-pre">
+          <a href="#contact" class="btn btn-primary">Book a Service Slot</a>
+          <a href="#services" class="btn btn-outline">See Prices</a>
+        </div>
+      </div>
+      <div class="gauge-wrap reveal is-pre" aria-hidden="true">
+        <svg class="gauge" viewBox="0 0 160 100">
+          <path d="M15,85 A65,65 0 0 1 145,85" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M15,85 A65,65 0 0 1 100,21" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="80" y1="85" x2="112" y2="42" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="80" cy="85" r="6" fill="#fff"/>
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="19" y1="78" x2="26" y2="74"/>
+            <line x1="34" y1="39" x2="40" y2="45"/>
+            <line x1="80" y1="21" x2="80" y2="29"/>
+            <line x1="126" y1="39" x2="120" y2="45"/>
+            <line x1="141" y1="78" x2="134" y2="74"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="container stats-float reveal is-pre">
+    <div class="stats-card">
+      <div class="stat">
+        <div class="stat-num-row"><span class="stat-num" data-count="11">0</span></div>
+        <p>Years in Gdańsk</p>
+      </div>
+      <div class="stat">
+        <div class="stat-num-row"><span class="stat-num" data-count="6">0</span></div>
+        <p>Certified Mechanics</p>
+      </div>
+      <div class="stat">
+        <div class="stat-num-row"><span class="stat-num" data-count="4800">0</span><span class="stat-suffix">+</span></div>
+        <p>Cars Serviced</p>
+      </div>
+      <div class="stat">
+        <div class="stat-num-row"><span class="stat-num" data-count="4.9" data-decimals="1">0</span><span class="stat-suffix">★</span></div>
+        <p>Rating, 212 Reviews</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head reveal is-pre">
+        <span class="eyebrow">Services &amp; Pricing</span>
+        <h2>Transparent prices, no surprises</h2>
+        <p>Parts vary by make and model, so larger jobs are quoted "from" — but the number we quote is the number you pay.</p>
+      </div>
+      <div class="service-grid">
+        <div class="s-card reveal is-pre">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><use href="#icon-search"/></svg></span>
+          <h3>Full Diagnostic Scan</h3>
+          <p>Every electronic system checked and explained in plain language.</p>
+          <span class="s-price">150 zł</span>
+        </div>
+        <div class="s-card reveal is-pre">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><use href="#icon-drop"/></svg></span>
+          <h3>Oil &amp; Filter Change</h3>
+          <p>Parts and labour included, synthetic oil matched to your engine.</p>
+          <span class="s-price">from 220 zł</span>
+        </div>
+        <div class="s-card reveal is-pre">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><use href="#icon-disc"/></svg></span>
+          <h3>Brake Pads, Front Axle</h3>
+          <p>Parts and labour included, old pads measured and shown to you.</p>
+          <span class="s-price">from 320 zł</span>
+        </div>
+        <div class="s-card reveal is-pre">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><use href="#icon-loop"/></svg></span>
+          <h3>Timing Belt + Water Pump</h3>
+          <p>Full kit, OEM-equivalent parts, replaced on the manufacturer interval.</p>
+          <span class="s-price">from 980 zł</span>
+        </div>
+        <div class="s-card reveal is-pre">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><use href="#icon-snow"/></svg></span>
+          <h3>A/C Service</h3>
+          <p>Refrigerant refill, leak check and cabin filter disinfection.</p>
+          <span class="s-price">220 zł</span>
+        </div>
+        <div class="s-card reveal is-pre">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><use href="#icon-tire"/></svg></span>
+          <h3>Tire Swap &amp; Balance</h3>
+          <p>Full set of four, seasonal storage available on request.</p>
+          <span class="s-price">140 zł</span>
+        </div>
+        <div class="s-card reveal is-pre">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><use href="#icon-clipboard"/></svg></span>
+          <h3>Pre-Purchase Inspection</h3>
+          <p>60-point report with photos before you buy a used car.</p>
+          <span class="s-price">250 zł</span>
+        </div>
+        <div class="s-card reveal is-pre">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><use href="#icon-spring"/></svg></span>
+          <h3>Suspension &amp; Steering Check</h3>
+          <p>Full front and rear inspection, worn bushings flagged early.</p>
+          <span class="s-price">120 zł</span>
+        </div>
+        <div class="s-card reveal is-pre">
+          <span class="s-icon"><svg viewBox="0 0 24 24"><use href="#icon-battery"/></svg></span>
+          <h3>Battery Test &amp; Replacement</h3>
+          <p>Free load test, fitted the same day if you need a new one.</p>
+          <span class="s-price">from 380 zł</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="founder-card reveal is-pre">
+        <div class="founder-ring">WK</div>
+        <h3>Wojciech Kaczmarek</h3>
+        <span class="role">Founder, Forge Auto Service</span>
+        <p>Started Forge in 2014 after years as a dealership diagnostics lead, tired of watching flat-rate upsells pad invoices for jobs that took half the quoted time.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Why Drivers Choose Forge</span>
+        <h2>Three rules we haven't broken since 2014</h2>
+        <p style="color:var(--ink-soft)">No franchise script, no commission on parts. Six mechanics, one workshop on ul. Kartuska, and a waiting room with decent coffee.</p>
+        <div class="checklist">
+          <div class="check-item reveal is-pre">
+            <span class="check-icon"><svg viewBox="0 0 24 24"><use href="#icon-check"/></svg></span>
+            <div><h4>We show you the old part</h4><p>Every replaced component goes back in your trunk. No exceptions.</p></div>
+          </div>
+          <div class="check-item reveal is-pre">
+            <span class="check-icon"><svg viewBox="0 0 24 24"><use href="#icon-check"/></svg></span>
+            <div><h4>Fixed-price quotes before we touch the car</h4><p>The number you approve is the number on the invoice — parts and labour both.</p></div>
+          </div>
+          <div class="check-item reveal is-pre">
+            <span class="check-icon"><svg viewBox="0 0 24 24"><use href="#icon-check"/></svg></span>
+            <div><h4>OEM and OEM-equivalent parts only</h4><p>No bargain-bin parts. Every repair carries a 24-month parts warranty.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-head center reveal is-pre">
+        <span class="eyebrow">Driver Reviews</span>
+        <h2>212 reviews, 4.9 average</h2>
+      </div>
+      <div class="review-grid">
+        <div class="r-card reveal is-pre">
+          <div class="r-top">
+            <div class="stars" aria-label="5 out of 5 stars"><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg></div>
+            <span class="car-tag"><svg viewBox="0 0 24 24"><use href="#icon-car"/></svg>Škoda Octavia</span>
+          </div>
+          <p>"Took my Octavia in for a 'mystery rattle' two other shops couldn't find. Forge had it on the lift for twenty minutes and showed me the cracked heat shield on my phone before quoting anything."</p>
+          <div class="r-name">Michał S.</div>
+        </div>
+        <div class="r-card reveal is-pre">
+          <div class="r-top">
+            <div class="stars" aria-label="5 out of 5 stars"><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg></div>
+            <span class="car-tag"><svg viewBox="0 0 24 24"><use href="#icon-car"/></svg>Toyota Yaris</span>
+          </div>
+          <p>"Quoted 340 for the brake job, paid 340. First garage in Gdańsk that hasn't 'found something else' once the car's already on the lift."</p>
+          <div class="r-name">Ewa T.</div>
+        </div>
+        <div class="r-card reveal is-pre">
+          <div class="r-top">
+            <div class="stars" aria-label="5 out of 5 stars"><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg><svg><use href="#icon-star"/></svg></div>
+            <span class="car-tag"><svg viewBox="0 0 24 24"><use href="#icon-car"/></svg>VW Transporter</span>
+          </div>
+          <p>"I know nothing about cars and never once felt talked down to. They print the old parts list and explain it like I'm five — in a good way."</p>
+          <div class="r-name">Radek J.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container reveal is-pre">
+      <h2>Most repairs booked within 48 hours</h2>
+      <p>Tell us what's wrong, get a fixed quote before you drive over.</p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn btn-primary">Book a Service Slot</a>
+        <a href="tel:+48583201477" class="btn btn-outline">Call +48 58 320 14 77</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#main" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#icon-bolt"/></svg></span>Forge</a>
+        <p>Independent car garage on ul. Kartuska, Gdańsk. All makes, fixed-price quotes.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Forge on Facebook">FB</a>
+          <a href="#" aria-label="Forge on Instagram">IG</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Services &amp; Pricing</a></li>
+          <li><a href="#about">Why Choose Forge</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-contact">
+          <li>ul. Kartuska 245<br>80-122 Gdańsk</li>
+          <li><a href="tel:+48583201477">+48 58 320 14 77</a></li>
+          <li><a href="mailto:serwis@forgeauto.pl">serwis@forgeauto.pl</a></li>
+          <li>NIP: 584-312-67-90</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Workshop Hours</h4>
+        <table class="hours-table">
+          <tr><td>Mon – Fri</td><td>7:00 – 19:00</td></tr>
+          <tr><td>Saturday</td><td>8:00 – 14:00</td></tr>
+          <tr><td>Sunday</td><td>Closed</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="year"></span> Forge Auto Service. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var header = document.querySelector('.site-header');
+  var onScroll = function(){
+    if (window.scrollY > 10) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('no-scroll', open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('no-scroll');
+    });
+  });
+
+  function updateOpenStatus(){
+    var badge = document.getElementById('open-badge');
+    if (!badge) return;
+    var now = new Date();
+    var day = now.getDay();
+    var hour = now.getHours() + now.getMinutes() / 60;
+    var open = false;
+    if (day >= 1 && day <= 5) open = hour >= 7 && hour < 19;
+    else if (day === 6) open = hour >= 8 && hour < 14;
+    badge.textContent = open ? 'Open Now' : 'Closed Now';
+    badge.classList.toggle('is-open', open);
+    badge.classList.toggle('is-closed', !open);
+  }
+  updateOpenStatus();
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealEls = document.querySelectorAll('.reveal');
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    revealEls.forEach(function(el, i){
+      el.classList.add('is-pre');
+      el.style.transitionDelay = (i % 3 * 0.1) + 's';
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('is-pre');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.15, rootMargin:'0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  function animateCount(el){
+    var raw = el.getAttribute('data-count');
+    var target = parseFloat(raw);
+    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var duration = 1300;
+    var start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var value = target * progress;
+      el.textContent = value.toFixed(decimals);
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(decimals);
+    }
+    requestAnimationFrame(step);
+  }
+  var statEls = document.querySelectorAll('.stat-num');
+  if (statEls.length) {
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      var statIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            statIO.unobserve(entry.target);
+          }
+        });
+      }, { threshold:0.5 });
+      statEls.forEach(function(el){ statIO.observe(el); });
+    } else {
+      statEls.forEach(function(el){
+        var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        el.textContent = parseFloat(el.getAttribute('data-count')).toFixed(decimals);
+      });
+    }
+  }
+
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
